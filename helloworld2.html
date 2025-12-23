@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>MyApp</title>
+
+    <!-- iOS PWA -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <!-- Иконка -->
+    <link rel="apple-touch-icon" href="icon.png">
+
+    <style>
+        :root {
+            --bg-light: #f2f2f7;
+            --bg-dark: #000000;
+            --text-light: #000000;
+            --text-dark: #ffffff;
+            --button-main: #0a84ff;
+            --button-share: #34c759;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: var(--bg-dark);
+                color: var(--text-dark);
+            }
+        }
+
+        @media (prefers-color-scheme: light) {
+            body {
+                background-color: var(--bg-light);
+                color: var(--text-light);
+            }
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        button {
+            display: block;
+            width: 220px;
+            margin: 12px auto;
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 14px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .start {
+            background-color: var(--button-main);
+        }
+
+        .share {
+            background-color: var(--button-share);
+        }
+
+        #hello {
+            margin-top: 25px;
+            font-size: 32px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.4s ease;
+        }
+
+        #hello.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button class="start" onclick="showHello()">Запустить</button>
+    <button class="share" onclick="shareApp()">Поделиться</button>
+    <div id="hello">Hello, World!</div>
+</div>
+
+<script>
+    function showHello() {
+        document.getElementById("hello").classList.add("show");
+    }
+
+    function shareApp() {
+        const url = "https://example.com"; // можешь заменить на свой сайт
+
+        if (navigator.share) {
+            navigator.share({
+                title: "MyApp",
+                text: "Зацени моё приложение 👋",
+                url: url
+            });
+        } else {
+            window.open("https://t.me/share/url?url=" + encodeURIComponent(url));
+        }
+    }
+</script>
+
+</body>
+</html>
